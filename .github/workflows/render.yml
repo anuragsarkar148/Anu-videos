@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'anutoon-alok.zip'
+      - 'rafi-tuku-remotion.zip'
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -14,15 +14,16 @@ jobs:
         with:
           node-version: 20
       - name: Unzip project
-        run: unzip -q anutoon-alok.zip
-      - name: Install
-        run: npm install
-        working-directory: anutoon-alok
-      - name: Render
-        run: npx remotion render AlokStory out/alok.mp4
-        working-directory: anutoon-alok
+        run: unzip -oq rafi-tuku-remotion.zip -d project_files
+      - name: Install and Render
+        run: |
+          DIR=$(dirname $(find project_files -name "package.json" | head -n 1))
+          cd "$DIR"
+          npm install
+          npx remotion render RafiTuku out/rafi-tuku.mp4
+          mv out/rafi-tuku.mp4 "$GITHUB_WORKSPACE/rafi-tuku.mp4"
       - uses: actions/upload-artifact@v4
         with:
-          name: alok-video
-          path: anutoon-alok/out/alok.mp4
+          name: rafi-tuku-video
+          path: rafi-tuku.mp4
           
