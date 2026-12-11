@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'anutoon-piu-bhulo.zip'
+      - 'tipu-video.zip'
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -14,16 +14,16 @@ jobs:
         with:
           node-version: 20
       - name: Unzip project
-        run: unzip -oq anutoon-piu-bhulo.zip -d project_files
+        run: unzip -oq tipu-video.zip -d project_files
       - name: Install and Render
         run: |
           DIR=$(dirname $(find project_files -name "package.json" | head -n 1))
           cd "$DIR"
           npm install
-          npx remotion render PiuBhulo out/piu-bhulo.mp4
-          mv out/piu-bhulo.mp4 "$GITHUB_WORKSPACE/piu-bhulo.mp4"
+          npx remotion render src/index.ts TipuElephant out/tipu-elephant.mp4
+          mv out/tipu-elephant.mp4 "$GITHUB_WORKSPACE/tipu-elephant.mp4"
       - uses: actions/upload-artifact@v4
         with:
-          name: piu-bhulo-video
-          path: piu-bhulo.mp4
+          name: tipu-video
+          path: tipu-elephant.mp4
           
