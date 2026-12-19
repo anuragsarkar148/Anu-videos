@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: 20
       - name: Unzip project
-        run: unzip -puronopara-ep3.zip-d project_files
+        run: unzip -oq puronopara-ep3.zip -d project_files
+
       - name: Install and Render
         run: |
           DIR=$(dirname $(find project_files -name "package.json" | head -n 1))
